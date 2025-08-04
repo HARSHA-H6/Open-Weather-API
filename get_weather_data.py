@@ -26,16 +26,16 @@ if response.status_code == 200:
     forcast = {
         "Date": date,
         "Time": time,
-        "Temperature": f"{temp} C",
-        "Max Temperature": f"{temp_max} C",
-        "Min Temperature": f"{temp_min} C",
+        "Temperature": f"{temp}°C",
+        "Max Temperature": f"{temp_max}°C",
+        "Min Temperature": f"{temp_min}°C",
         "Humidity":f"{humidity} %",
         "Sea Level":f"{sea_level} meter",
         "Weather Description":description
     }
     
     # Step 6: Store/Load the data to the csv
-    with open("Weather_forcast.csv",mode='w',newline='')as file:
+    with open("Weather_forcast.csv",mode='w',newline='',encoding='utf-8')as file:
         writer = csv.DictWriter(file,fieldnames= forcast.keys())
         writer.writeheader()
         writer.writerow(forcast)
